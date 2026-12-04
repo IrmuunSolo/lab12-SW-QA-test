@@ -91,6 +91,19 @@ class GumballMachineTest {
     }
 
     @Test
+    void dispensingLastGumballConsumesCoin() {
+        GumballMachine machine = new GumballMachine(1);
+
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.hasCoin());
+
+        assertTrue(machine.turnCrank());
+
+        assertMachine(machine, SOLD_OUT, 0, 1);
+        assertFalse(machine.hasCoin(), "Сүүлийн бохь гарахад зоос зарцуулагдах ёстой");
+    }
+
+    @Test
     void readyRefillAddsStockAndStaysReady() {
         GumballMachine machine = readyMachine(3);
 
