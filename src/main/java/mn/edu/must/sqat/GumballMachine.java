@@ -58,10 +58,12 @@ public class GumballMachine {
 
     public boolean turnCrank() {
         if (state != State.READY) return false;
+
         gumballs--;
         dispensed++;
+        hasCoin = false;
+
         if (gumballs > 0) {
-            hasCoin = false;
             state = State.IDLE;
         } else {
             state = State.SOLD_OUT;
